@@ -1,0 +1,21 @@
+# CNU Solutions
+
+> CNU Solutions is an independent search and conversion architecture consultancy that re-engineers business websites to be recommended by AI answer engines (ChatGPT, Gemini, Perplexity) and converts passive traffic into booked calls using gated interactive calculators and automated lead-rescue systems.
+
+- Specialization: Generative Engine Optimization (GEO), Interactive ROI/Cost Calculator Funnels, Automated WhatsApp & Email Lead Rescue
+- Delivery Cadence: 48-hour AI Visibility & Leak Audit; 14-day full system implementation
+- Monitoring: Weekly automated checks for broken links, meta completeness, and JSON-LD schema integrity
+- Contact: https://cnusolutions.com/#audit-form
+
+## Core Systems
+
+- [01 / AI-Search & GEO Architecture](https://cnusolutions.com/#systems): Machine-readable `llms.txt`, interconnected `Organization`, `Service`, and `FAQPage` JSON-LD schema, and citation-ready Q&A hubs.
+- [02 / Interactive Cost & ROI Calculators](https://cnusolutions.com/#estimator): Custom niche estimators with gated lead capture prior to revealing itemized ROI breakdowns.
+- [03 / Automated Lead Rescue Engine](https://cnusolutions.com/#systems): 60-second WhatsApp and email follow-up workflows, CRM/Google Sheets webhook sync, and dead-lead reactivation.
+
+## Key Pages & Resources
+
+- [Live AI Readiness & Revenue Leak Estimator](https://cnusolutions.com/#estimator): Interactive tool to calculate monthly revenue lost to AI invisibility and static forms.
+- [Traditional Agency vs. CNU System](https://cnusolutions.com/#process): Architectural comparison and 3-step 14-day deployment process.
+- [Request Free AI Visibility Audit](https://cnusolutions.com/#audit-form): 48-hour diagnostic review of your current site's AI search readiness and conversion leaks.
+- [Structured Schema (JSON-LD)](https://cnusolutions.com/schema.jsonld): Canonical `Organization`, `Service`, and `FAQPage` structured data graph.

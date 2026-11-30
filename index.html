@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CNU Solutions — AI Search &amp; Conversion Architecture</title>
+  <meta name="description" content="We re-engineer business websites to get recommended by ChatGPT and Gemini, and build custom interactive tools that turn passive visitors into booked calls." />
+  <link rel="canonical" href="https://cnusolutions.com/" />
+  <meta property="og:title" content="CNU Solutions — AI Search &amp; Conversion Architecture" />
+  <meta property="og:description" content="Stop losing customers to AI search and leaky funnels. GEO architecture, interactive ROI calculators, and automated lead rescue." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts: Crisp grotesque display/body + technical monospace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0C0C14',
+            plum: '#44142C',
+            wine: '#642444',
+            mist: '#E4E4EC',
+            paper: '#FFFFFF',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          letterSpacing: {
+            editorial: '-0.03em',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --c-black: #0C0C14;
+      --c-plum: #44142C;
+      --c-wine: #642444;
+      --c-mist: #E4E4EC;
+      --c-white: #FFFFFF;
+    }
+
+    body {
+      background-color: var(--c-white);
+      color: var(--c-black);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Architectural diagonal hairline edge pattern echoing reference dark band */
+    .diag-hatch {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(228, 228, 236, 0.08) 0px,
+        rgba(228, 228, 236, 0.08) 1px,
+        transparent 1px,
+        transparent 9px
+      );
+    }
+
+    /* Custom studio range sliders (no default clunky browser styling) */
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--c-mist);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: var(--c-white);
+      border: 4px solid var(--c-wine);
+      box-shadow: 0 2px 8px rgba(12, 12, 20, 0.22);
+      transition: transform 150ms ease, border-color 150ms ease;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+      border-color: var(--c-plum);
+    }
+
+    input[type="range"].studio-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: var(--c-white);
+      border: 4px solid var(--c-wine);
+      box-shadow: 0 2px 8px rgba(12, 12, 20, 0.22);
+      transition: transform 150ms ease, border-color 150ms ease;
+    }
+
+    /* Subtle FAQ accordion rotation */
+    details[open] summary svg {
+      transform: rotate(45deg);
+    }
+  </style>
+
+  <!-- JSON-LD Structured Data (Organization, Service, FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://cnusolutions.com/#organization",
+        "name": "CNU Solutions",
+        "url": "https://cnusolutions.com/",
+        "description": "Search and conversion architecture consultancy re-engineering business websites for AI search visibility (ChatGPT, Gemini, Perplexity) and high-intent lead conversion.",
+        "knowsAbout": [
+          "Generative Engine Optimization",
+          "llms.txt",
+          "JSON-LD Schema Architecture",
+          "Interactive ROI Calculators",
+          "Automated Lead Follow-Up Systems"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "url": "https://cnusolutions.com/#audit-form",
+          "availableLanguage": ["English"]
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://cnusolutions.com/#service-geo",
+        "name": "AI-Search & GEO Architecture",
+        "serviceType": "Generative Engine Optimization",
+        "description": "Structured JSON-LD schema (Organization, Service, FAQPage), llms.txt deployment, and citation-ready Q&A hubs engineered so AI answer engines recommend your brand.",
+        "provider": { "@id": "https://cnusolutions.com/#organization" },
+        "areaServed": "Worldwide"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://cnusolutions.com/#service-calculators",
+        "name": "Interactive Cost & ROI Calculators",
+        "serviceType": "Conversion Funnel Engineering",
+        "description": "Custom niche ROI and cost estimators with a gated lead-capture step before revealing itemized calculations, turning passive visitors into qualified calls.",
+        "provider": { "@id": "https://cnusolutions.com/#organization" },
+        "areaServed": "Worldwide"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://cnusolutions.com/#service-lead-rescue",
+        "name": "Automated Lead Rescue Engine",
+        "serviceType": "Lead Automation & CRM Integration",
+        "description": "60-second WhatsApp and email instant follow-up sequences, Google Sheets and CRM webhook routing, and dormant-lead reactivation workflows.",
+        "provider": { "@id": "https://cnusolutions.com/#organization" },
+        "areaServed": "Worldwide"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://cnusolutions.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does CNU Solutions do for B2B and service businesses?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CNU Solutions re-engineers business websites for AI search visibility and high-intent lead conversion. We deploy structured JSON-LD schema, llms.txt documentation, interactive ROI and cost calculators, and automated 60-second WhatsApp and email follow-up workflows so prospects discover your brand in ChatGPT and Gemini and book qualified calls."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does AI-Search & GEO Architecture get a brand recommended by ChatGPT and Gemini?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Generative Engine Optimization (GEO) structures your site's entity facts, service scope, and proof points into machine-readable formats that large language models parse with high confidence. By pairing an authoritative llms.txt index with interconnected Organization, Service, and FAQPage JSON-LD schema and citation-ready Q&A hubs, AI answer engines can accurately recommend and cite your business."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do gated interactive ROI calculators convert better than standard contact forms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard contact forms ask buyers for personal details before delivering any tangible value, resulting in high abandonment. An interactive cost or ROI calculator lets visitors input their own numbers first, building purchase intent before presenting a simple lead-capture gate to unlock their tailored breakdown and payback timeline."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Automated Lead Rescue Engine prevent inquiry drop-off?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Speed-to-lead determines whether an inbound inquiry converts or goes cold. Our Automated Lead Rescue Engine captures webhook submissions into your CRM or Google Sheets, dispatches a personalized WhatsApp and email breakdown within 60 seconds, and runs a 3-step follow-up and dormant-lead reactivation sequence automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does it take to launch a full CNU Solutions search and conversion system?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every engagement starts with a 48-hour AI visibility and conversion leak audit. From kickoff, CNU Solutions deploys your complete GEO architecture, custom interactive calculator funnel, and automated WhatsApp and email lead-rescue workflows within 14 days, followed by weekly live link and schema monitoring."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body class="selection:bg-wine selection:text-paper">
+
+  <!-- 1. MINIMAL TOP NAVIGATION -->
+  <header class="sticky top-0 z-50 bg-paper/95 backdrop-blur-sm border-b border-mist">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-4">
+      <!-- Brand Wordmark -->
+      <a href="#" class="inline-flex items-center gap-2 sm:gap-2.5 group shrink-0" aria-label="CNU Solutions Home">
+        <span class="relative inline-flex items-center w-7 sm:w-8 h-6 shrink-0" aria-hidden="true">
+          <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-ink transition-transform duration-200 group-hover:translate-x-0.5"></span>
+          <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-wine -ml-2 sm:-ml-2.5 border-2 border-paper transition-transform duration-200 group-hover:-translate-x-0.5"></span>
+        </span>
+        <span class="font-bold tracking-editorial text-base sm:text-lg text-ink whitespace-nowrap">CNU Solutions</span>
+      </a>
+
+      <!-- Desktop Anchor Links (3 links as specified) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-ink/75" aria-label="Primary Navigation">
+        <a href="#systems" class="hover:text-ink transition-colors">Systems</a>
+        <a href="#estimator" class="hover:text-ink transition-colors">Leak Estimator</a>
+        <a href="#process" class="hover:text-ink transition-colors">Process</a>
+      </nav>
+
+      <!-- Primary Action + Mobile Trigger -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="#audit-form" class="inline-flex items-center justify-center rounded-full bg-ink text-paper text-xs sm:text-sm font-semibold whitespace-nowrap px-4 sm:px-5 py-2 sm:py-2.5 hover:bg-plum transition-colors duration-200">
+          Book Audit
+        </a>
+        <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-mist text-ink hover:border-wine transition-colors shrink-0" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-mist bg-paper px-5 py-4 space-y-3">
+      <a href="#systems" class="block text-sm font-medium text-ink/80 hover:text-ink py-1">Systems</a>
+      <a href="#estimator" class="block text-sm font-medium text-ink/80 hover:text-ink py-1">Leak Estimator</a>
+      <a href="#process" class="block text-sm font-medium text-ink/80 hover:text-ink py-1">Process</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section class="relative bg-paper pt-12 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Left Column: Copy & CTAs -->
+          <div class="lg:col-span-7 space-y-7">
+            <div class="inline-flex items-center gap-2.5">
+              <span class="inline-flex items-center" aria-hidden="true">
+                <span class="w-2.5 h-2.5 rounded-full bg-ink"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-wine -ml-1"></span>
+              </span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-wine font-semibold">
+                AI Search &amp; Conversion Consultancy
+              </span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-editorial text-ink leading-[1.07]">
+              Stop Losing Customers to AI Search &amp; Leaky Funnels.
+            </h1>
+
+            <p class="text-base sm:text-lg text-ink/75 leading-relaxed max-w-xl">
+              We re-engineer business websites to get recommended by ChatGPT and Gemini, and build custom interactive tools that turn passive visitors into booked calls.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-5 pt-1">
+              <a href="#audit-form" class="inline-flex items-center gap-3 rounded-full bg-ink text-paper text-sm font-semibold pl-6 pr-2.5 py-2.5 hover:bg-plum transition-colors duration-200 group">
+                <span>Request Free AI Visibility Audit</span>
+                <span class="w-8 h-8 rounded-full bg-wine text-paper inline-flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                  </svg>
+                </span>
+              </a>
+
+              <a href="#estimator" class="text-sm font-semibold text-ink underline decoration-wine decoration-2 underline-offset-4 hover:text-wine transition-colors">
+                Calculate Your Revenue Leak ↓
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Editorial Staggered 2x2 Architectural Telemetry Composition -->
+          <div class="lg:col-span-5 relative">
+            <div class="relative grid grid-cols-2 gap-4 sm:gap-5 max-w-md mx-auto lg:ml-auto">
+              <!-- Card 1 (Mist) -->
+              <div class="rounded-2xl bg-mist/60 border border-mist p-4 sm:p-5 pb-9 sm:pb-10 flex flex-col justify-start min-h-[168px] sm:min-h-[176px]">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[10px] uppercase tracking-widest text-ink/60">GEO Index</span>
+                  <span class="w-2 h-2 rounded-full bg-wine"></span>
+                </div>
+                <div class="mt-3.5 font-mono text-[11px] sm:text-xs text-ink space-y-1">
+                  <div class="text-wine font-semibold">/llms.txt</div>
+                  <div class="text-ink/75">Organization</div>
+                  <div class="text-ink/75">Service · FAQPage</div>
+                </div>
+              </div>
+
+              <!-- Card 2 (Plum, staggered up slightly on sm+) -->
+              <div class="rounded-2xl bg-plum text-paper p-4 sm:p-5 pb-9 sm:pb-10 flex flex-col justify-start min-h-[168px] sm:min-h-[176px] sm:-translate-y-3 border border-plum">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-mist/75">AI Citation</span>
+                <div class="space-y-2 mt-3.5">
+                  <div class="flex items-center justify-between text-xs font-medium">
+                    <span>ChatGPT</span>
+                    <span class="font-mono text-mist">Cited</span>
+                  </div>
+                  <div class="h-1.5 w-full rounded-full bg-ink/40 overflow-hidden">
+                    <div class="h-full w-11/12 rounded-full bg-paper"></div>
+                  </div>
+                  <div class="flex items-center justify-between text-xs font-medium pt-0.5">
+                    <span>Gemini</span>
+                    <span class="font-mono text-mist">Cited</span>
+                  </div>
+                  <div class="h-1.5 w-full rounded-full bg-ink/40 overflow-hidden">
+                    <div class="h-full w-5/6 rounded-full bg-mist"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 3 (Black, staggered down slightly) -->
+              <div class="rounded-2xl bg-ink text-paper p-4 sm:p-5 pt-9 sm:pt-10 flex flex-col justify-end min-h-[168px] sm:min-h-[176px] sm:translate-y-2 border border-ink">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-mist/65">Funnel Gate</span>
+                <div class="mt-3">
+                  <div class="text-xs text-mist/75">Estimator → Capture</div>
+                  <div class="text-2xl font-bold tracking-editorial mt-1">3.4×</div>
+                  <div class="font-mono text-[11px] text-mist/70 mt-1">Qualified call lift</div>
+                </div>
+              </div>
+
+              <!-- Card 4 (White with hairline Mist border) -->
+              <div class="rounded-2xl bg-paper border border-mist p-4 sm:p-5 pt-9 sm:pt-10 flex flex-col justify-end min-h-[168px] sm:min-h-[176px]">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink/60">Lead Rescue</span>
+                <div class="mt-3">
+                  <div class="inline-flex items-center gap-1.5 rounded-full bg-mist px-2.5 py-1 text-[10px] sm:text-[11px] font-mono font-medium text-plum whitespace-nowrap">
+                    WhatsApp + Email
+                  </div>
+                  <div class="text-xl font-bold tracking-editorial text-ink mt-2">&lt; 60 sec</div>
+                  <div class="text-xs text-ink/65">Instant dispatch</div>
+                </div>
+              </div>
+
+              <!-- Center Circular Architectural Seal -->
+              <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-ink text-paper border-4 border-paper shadow-lg flex flex-col items-center justify-center text-center pointer-events-none">
+                <span class="font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.16em] text-mist/80">System</span>
+                <span class="text-[11px] sm:text-xs font-bold tracking-tight text-paper leading-tight mt-0.5">CNU</span>
+                <span class="w-4 h-0.5 bg-wine mt-1"></span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- DARK ARCHITECTURAL TICKER STRIP -->
+    <div class="bg-ink text-paper border-y border-plum/40 py-4 overflow-hidden">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-wrap items-center justify-between gap-y-2 gap-x-6 font-mono text-xs tracking-wider uppercase text-mist">
+        <span>AI-Search &amp; GEO</span>
+        <span class="text-wine font-bold" aria-hidden="true">*</span>
+        <span>llms.txt &amp; JSON-LD</span>
+        <span class="text-wine font-bold" aria-hidden="true">*</span>
+        <span>Interactive ROI Calculators</span>
+        <span class="text-wine font-bold" aria-hidden="true">*</span>
+        <span>60-Second Lead Rescue</span>
+        <span class="text-wine font-bold" aria-hidden="true">*</span>
+        <span>Weekly Schema Watchdog</span>
+      </div>
+    </div>
+
+    <!-- 3. OLD AGENCY MODEL VS. THE CNU SYSTEM (+ PROCESS & BENCHMARKS) -->
+    <section id="process" class="py-16 sm:py-24 bg-paper">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl mb-12">
+          <div class="inline-flex items-center gap-2 mb-3">
+            <span class="inline-flex items-center" aria-hidden="true">
+              <span class="w-2 h-2 rounded-full bg-ink"></span>
+              <span class="w-2 h-2 rounded-full bg-wine -ml-0.5"></span>
+            </span>
+            <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-wine font-semibold">Architectural Comparison</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-editorial text-ink leading-tight">
+            Old Agency Model vs. The CNU System
+          </h2>
+        </div>
+
+        <!-- Comparison Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-14">
+          <!-- Traditional Agency -->
+          <div class="rounded-2xl bg-mist/45 border border-mist p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between pb-5 border-b border-ink/10">
+                <h3 class="text-lg font-bold text-ink">Traditional Digital Marketing</h3>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-ink/55 px-2.5 py-1 rounded-full border border-ink/15">Legacy</span>
+              </div>
+
+              <!-- Architectural Schematic: Disconnected Nodes & Leaking Funnel -->
+              <div class="mt-5 rounded-xl bg-paper/75 border border-ink/10 p-3.5">
+                <svg viewBox="0 0 360 88" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Disconnected pages and leaking traditional funnel diagram">
+                  <rect x="8" y="14" width="76" height="32" rx="6" stroke="#0C0C14" stroke-opacity="0.35" stroke-width="1.25" />
+                  <text x="46" y="34" text-anchor="middle" fill="#0C0C14" fill-opacity="0.6" font-family="IBM Plex Mono, monospace" font-size="9">BROCHURE</text>
+
+                  <path d="M84 30 H112" stroke="#0C0C14" stroke-opacity="0.3" stroke-width="1.25" stroke-dasharray="3 3" />
+
+                  <rect x="114" y="14" width="76" height="32" rx="6" stroke="#0C0C14" stroke-opacity="0.35" stroke-width="1.25" />
+                  <text x="152" y="34" text-anchor="middle" fill="#0C0C14" fill-opacity="0.6" font-family="IBM Plex Mono, monospace" font-size="9">STATIC FORM</text>
+
+                  <!-- Leaking downward drop-off paths -->
+                  <path d="M152 46 V64 C152 72 138 74 130 78" stroke="#642444" stroke-opacity="0.65" stroke-width="1.25" stroke-dasharray="3 3" />
+                  <path d="M164 46 V64 C164 72 178 74 186 78" stroke="#642444" stroke-opacity="0.65" stroke-width="1.25" stroke-dasharray="3 3" />
+                  <text x="158" y="83" text-anchor="middle" fill="#642444" font-family="IBM Plex Mono, monospace" font-size="8">98.5% DROP-OFF</text>
+
+                  <path d="M190 30 H232" stroke="#0C0C14" stroke-opacity="0.25" stroke-width="1.25" stroke-dasharray="3 3" />
+                  <line x1="208" y1="24" x2="218" y2="36" stroke="#642444" stroke-width="1.5" />
+                  <line x1="218" y1="24" x2="208" y2="36" stroke="#642444" stroke-width="1.5" />
+
+                  <circle cx="288" cy="30" r="20" stroke="#0C0C14" stroke-opacity="0.25" stroke-width="1.25" stroke-dasharray="3 3" />
+                  <text x="288" y="33" text-anchor="middle" fill="#0C0C14" fill-opacity="0.45" font-family="IBM Plex Mono, monospace" font-size="9">LLM: ?</text>
+                </svg>
+              </div>
+
+              <ul class="mt-6 space-y-4 text-sm sm:text-[15px] text-ink/75">
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-ink/40 shrink-0"></span>
+                  <span><strong class="text-ink font-semibold">Invisible to AI engines:</strong> Brochure copy and generic blog posts lack structured entities, so ChatGPT and Gemini skip your brand.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-ink/40 shrink-0"></span>
+                  <span><strong class="text-ink font-semibold">Passive "Contact Us" forms:</strong> Visitors leave without getting clarity on cost or return, capping conversion below 1.5%.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-ink/40 shrink-0"></span>
+                  <span><strong class="text-ink font-semibold">Slow manual follow-up:</strong> Leads wait hours or days for an email reply while competitors book the call first.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-ink/40 shrink-0"></span>
+                  <span><strong class="text-ink font-semibold">Vague vanity reporting:</strong> Monthly PDFs tracking impressions instead of qualified pipeline and technical uptime.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- CNU System -->
+          <div class="rounded-2xl bg-ink text-paper border border-plum p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between pb-5 border-b border-paper/15">
+                <h3 class="text-lg font-bold text-paper">CNU Solutions' Search &amp; Conversion Systems</h3>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-paper bg-wine px-3 py-1 rounded-full">Engineered</span>
+              </div>
+
+              <!-- Architectural Schematic: Structured Entity Graph Converging to Booked Call -->
+              <div class="mt-5 rounded-xl bg-plum/25 border border-mist/15 p-3.5">
+                <svg viewBox="0 0 360 88" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Structured GEO entity graph converging into a booked call node">
+                  <rect x="8" y="10" width="76" height="26" rx="6" fill="#44142C" stroke="#E4E4EC" stroke-opacity="0.35" stroke-width="1.2" />
+                  <text x="46" y="26" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="8.5">LLMS.TXT</text>
+
+                  <rect x="8" y="50" width="76" height="26" rx="6" fill="#44142C" stroke="#E4E4EC" stroke-opacity="0.35" stroke-width="1.2" />
+                  <text x="46" y="66" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="8.5">JSON-LD</text>
+
+                  <path d="M84 23 C112 23 114 44 140 44" stroke="#E4E4EC" stroke-opacity="0.65" stroke-width="1.3" />
+                  <path d="M84 63 C112 63 114 44 140 44" stroke="#E4E4EC" stroke-opacity="0.65" stroke-width="1.3" />
+
+                  <rect x="140" y="27" width="84" height="34" rx="8" fill="#642444" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.25" />
+                  <text x="182" y="47" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="8.5">ROI GATE</text>
+
+                  <path d="M224 44 H260" stroke="#E4E4EC" stroke-width="1.4" />
+                  <circle cx="242" cy="44" r="3" fill="#FFFFFF" />
+
+                  <rect x="260" y="24" width="90" height="40" rx="20" fill="#FFFFFF" />
+                  <circle cx="277" cy="44" r="5" fill="#642444" />
+                  <text x="313" y="47" text-anchor="middle" fill="#0C0C14" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="8.5">BOOKED</text>
+                </svg>
+              </div>
+
+              <ul class="mt-6 space-y-4 text-sm sm:text-[15px] text-mist/85">
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-wine shrink-0"></span>
+                  <span><strong class="text-paper font-semibold">Citation-ready GEO foundation:</strong> Valid <code class="font-mono text-xs bg-plum/60 px-1.5 py-0.5 rounded">llms.txt</code> and interconnected JSON-LD schema built for LLM extraction.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-wine shrink-0"></span>
+                  <span><strong class="text-paper font-semibold">Interactive buyer qualification:</strong> Custom ROI and cost calculators capture contact details right before revealing tailored numbers.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-wine shrink-0"></span>
+                  <span><strong class="text-paper font-semibold">60-second multi-channel rescue:</strong> Automated WhatsApp and email sequences plus CRM/Google Sheets routing fire immediately.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-wine shrink-0"></span>
+                  <span><strong class="text-paper font-semibold">Weekly automated watchdog:</strong> Continuous verification of live links, meta tags, and schema integrity with zero silent regressions.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Step Delivery Process + Reference-Style Benchmark Bars -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pt-8 border-t border-mist">
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div>
+              <div class="font-mono text-xs text-wine font-semibold">STEP 01 · 48 HRS</div>
+              <h4 class="font-bold text-ink mt-1.5">AI &amp; Leak Audit</h4>
+              <p class="text-xs sm:text-sm text-ink/70 mt-1.5 leading-relaxed">Full diagnostic of schema gaps, AI citability, and form drop-off points.</p>
+            </div>
+            <div>
+              <div class="font-mono text-xs text-wine font-semibold">STEP 02 · 14 DAYS</div>
+              <h4 class="font-bold text-ink mt-1.5">System Build</h4>
+              <p class="text-xs sm:text-sm text-ink/70 mt-1.5 leading-relaxed">Deploy <code class="font-mono text-[11px]">llms.txt</code>, JSON-LD, gated ROI funnel, and WhatsApp rescue hooks.</p>
+            </div>
+            <div>
+              <div class="font-mono text-xs text-wine font-semibold">STEP 03 · WEEKLY</div>
+              <h4 class="font-bold text-ink mt-1.5">Watchdog &amp; Scale</h4>
+              <p class="text-xs sm:text-sm text-ink/70 mt-1.5 leading-relaxed">Automated link, meta, and schema checks plus dormant-lead reactivation.</p>
+            </div>
+          </div>
+
+          <!-- Horizontal Architectural Benchmark Bars (matching Image 1's slider-bar visual language) -->
+          <div class="lg:col-span-5 space-y-5">
+            <div>
+              <div class="flex justify-between text-xs font-semibold text-ink mb-2">
+                <span>Schema &amp; llms.txt Readiness</span>
+                <span class="font-mono text-wine">100%</span>
+              </div>
+              <div class="relative h-2 rounded-full bg-mist">
+                <div class="h-full rounded-full bg-plum w-full"></div>
+                <span class="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-paper border-[3px] border-wine"></span>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-semibold text-ink mb-2">
+                <span>Interactive Funnel Lead Capture</span>
+                <span class="font-mono text-wine">3.4× Lift</span>
+              </div>
+              <div class="relative h-2 rounded-full bg-mist">
+                <div class="h-full rounded-full bg-wine w-[84%]"></div>
+                <span class="absolute left-[84%] -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-paper border-[3px] border-wine"></span>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-semibold text-ink mb-2">
+                <span>Speed-to-Lead Dispatch</span>
+                <span class="font-mono text-wine">&lt; 60s</span>
+              </div>
+              <div class="relative h-2 rounded-full bg-mist">
+                <div class="h-full rounded-full bg-ink w-[95%]"></div>
+                <span class="absolute left-[95%] -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-paper border-[3px] border-plum"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. THREE CORE SYSTEMS (01, 02, 03) — DARK ARCHITECTURAL BAND -->
+    <section id="systems" class="relative bg-ink text-paper overflow-hidden">
+      <div class="h-4 diag-hatch border-b border-paper/10"></div>
+
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+          <div class="max-w-xl">
+            <div class="inline-flex items-center gap-2 mb-3">
+              <span class="inline-flex items-center" aria-hidden="true">
+                <span class="w-2 h-2 rounded-full bg-paper"></span>
+                <span class="w-2 h-2 rounded-full bg-wine -ml-0.5"></span>
+              </span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-mist/80 font-semibold">Core Architecture</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-editorial text-paper leading-tight">
+              Three Systems Engineered to Capture Demand
+            </h2>
+          </div>
+
+          <a href="#estimator" class="inline-flex items-center gap-2 rounded-full bg-paper text-ink text-sm font-semibold px-5 py-2.5 hover:bg-mist transition-colors self-start sm:self-auto shrink-0">
+            Estimate Your Leak →
+          </a>
+        </div>
+
+        <!-- 3-Column Cards (Center card highlighted in Mist, outer cards in Plum/Black depth) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- System 01 -->
+          <article class="rounded-2xl bg-plum/30 border border-mist/15 p-7 flex flex-col justify-between hover:border-wine transition-colors duration-200">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="font-mono text-xs tracking-widest text-mist/70">SYSTEM 01</span>
+                <span class="font-mono text-lg font-bold text-paper bg-plum px-3 py-1 rounded-lg">01</span>
+              </div>
+
+              <!-- Technical SVG: Knowledge Graph / LLM Citation Nodes -->
+              <div class="mb-5 rounded-xl bg-ink/55 border border-mist/10 p-3">
+                <svg viewBox="0 0 280 72" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Knowledge graph and LLM citation node schematic">
+                  <line x1="56" y1="36" x2="124" y2="18" stroke="#E4E4EC" stroke-opacity="0.35" stroke-width="1.2" />
+                  <line x1="56" y1="36" x2="124" y2="54" stroke="#E4E4EC" stroke-opacity="0.35" stroke-width="1.2" />
+                  <line x1="124" y1="18" x2="196" y2="36" stroke="#642444" stroke-width="1.4" />
+                  <line x1="124" y1="54" x2="196" y2="36" stroke="#642444" stroke-width="1.4" />
+                  <line x1="196" y1="36" x2="248" y2="36" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.4" stroke-dasharray="3 3" />
+
+                  <circle cx="56" cy="36" r="14" fill="#44142C" stroke="#E4E4EC" stroke-opacity="0.45" stroke-width="1.2" />
+                  <text x="56" y="39" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="7.5">ORG</text>
+
+                  <circle cx="124" cy="18" r="11" fill="#0C0C14" stroke="#642444" stroke-width="1.4" />
+                  <text x="124" y="21" text-anchor="middle" fill="#E4E4EC" font-family="IBM Plex Mono, monospace" font-size="7">SVC</text>
+
+                  <circle cx="124" cy="54" r="11" fill="#0C0C14" stroke="#642444" stroke-width="1.4" />
+                  <text x="124" y="57" text-anchor="middle" fill="#E4E4EC" font-family="IBM Plex Mono, monospace" font-size="7">FAQ</text>
+
+                  <circle cx="196" cy="36" r="15" fill="#642444" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.2" />
+                  <text x="196" y="39" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="7.5">LLM</text>
+
+                  <circle cx="252" cy="36" r="6" fill="#FFFFFF" />
+                </svg>
+              </div>
+
+              <h3 class="text-xl font-bold text-paper leading-snug">
+                AI-Search &amp; GEO Architecture
+              </h3>
+              <p class="text-sm text-mist/80 leading-relaxed mt-3">
+                Structured data (<code class="font-mono text-xs text-paper">Organization</code>, <code class="font-mono text-xs text-paper">Service</code>, <code class="font-mono text-xs text-paper">FAQPage</code>), <code class="font-mono text-xs text-paper">llms.txt</code>, and citation-ready Q&amp;A hubs engineered so ChatGPT, Gemini, and Perplexity recommend your brand.
+              </p>
+            </div>
+            <div class="mt-8 pt-5 border-t border-paper/10 flex items-center justify-between text-xs font-mono text-mist/75">
+              <span>llms.txt + JSON-LD</span>
+              <a href="#audit-form" class="text-paper hover:text-mist underline decoration-wine underline-offset-4">Audit Yours →</a>
+            </div>
+          </article>
+
+          <!-- System 02 (Featured Center Card in Mist #E4E4EC echoing Image 1's high-contrast center card) -->
+          <article class="rounded-2xl bg-mist text-ink border border-mist p-7 flex flex-col justify-between shadow-xl">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="font-mono text-xs tracking-widest text-wine font-semibold">SYSTEM 02 · CORE DRIVER</span>
+                <span class="font-mono text-lg font-bold text-paper bg-wine px-3 py-1 rounded-lg">02</span>
+              </div>
+
+              <!-- Technical SVG: Interactive Slider & Gate Curve -->
+              <div class="mb-5 rounded-xl bg-paper border border-ink/10 p-3">
+                <svg viewBox="0 0 280 72" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive slider and gated ROI conversion curve schematic">
+                  <!-- Slider track -->
+                  <line x1="16" y1="20" x2="112" y2="20" stroke="#E4E4EC" stroke-width="4" stroke-linecap="round" />
+                  <line x1="16" y1="20" x2="74" y2="20" stroke="#642444" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="74" cy="20" r="6" fill="#FFFFFF" stroke="#44142C" stroke-width="2.5" />
+
+                  <line x1="16" y1="46" x2="112" y2="46" stroke="#E4E4EC" stroke-width="4" stroke-linecap="round" />
+                  <line x1="16" y1="46" x2="54" y2="46" stroke="#44142C" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="54" cy="46" r="6" fill="#FFFFFF" stroke="#642444" stroke-width="2.5" />
+
+                  <!-- Vertical Gate Line -->
+                  <line x1="148" y1="10" x2="148" y2="62" stroke="#0C0C14" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="3 3" />
+                  <rect x="132" y="25" width="32" height="18" rx="9" fill="#0C0C14" />
+                  <text x="148" y="37" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="7">GATE</text>
+
+                  <!-- ROI Growth Curve after Gate -->
+                  <path d="M168 54 C194 52 214 26 260 16" stroke="#642444" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="260" cy="16" r="4.5" fill="#44142C" />
+                  <text x="218" y="60" text-anchor="middle" fill="#44142C" font-family="IBM Plex Mono, monospace" font-size="7.5">ROI UNLOCK</text>
+                </svg>
+              </div>
+
+              <h3 class="text-xl font-bold text-ink leading-snug">
+                Interactive Cost &amp; ROI Calculators
+              </h3>
+              <p class="text-sm text-ink/80 leading-relaxed mt-3">
+                Custom niche estimators tailored to your pricing model that qualify visitors and capture high-intent leads right before revealing their personalized breakdown.
+              </p>
+            </div>
+            <div class="mt-8 pt-5 border-t border-ink/15 flex items-center justify-between text-xs font-mono text-ink/75">
+              <span>Gated Lead Capture</span>
+              <a href="#estimator" class="font-semibold text-plum hover:text-wine underline decoration-wine underline-offset-4">Try Live Demo →</a>
+            </div>
+          </article>
+
+          <!-- System 03 -->
+          <article class="rounded-2xl bg-plum/30 border border-mist/15 p-7 flex flex-col justify-between hover:border-wine transition-colors duration-200">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="font-mono text-xs tracking-widest text-mist/70">SYSTEM 03</span>
+                <span class="font-mono text-lg font-bold text-paper bg-plum px-3 py-1 rounded-lg">03</span>
+              </div>
+
+              <!-- Technical SVG: 60-Second Multi-Channel Pulse Webhook -->
+              <div class="mb-5 rounded-xl bg-ink/55 border border-mist/10 p-3">
+                <svg viewBox="0 0 280 72" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="60-second multi-channel webhook dispatch schematic">
+                  <!-- Trigger Pulse -->
+                  <path d="M16 36 H54 L62 22 L70 50 L78 36 H118" stroke="#E4E4EC" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="118" cy="36" r="6" fill="#642444" stroke="#FFFFFF" stroke-width="1.2" />
+
+                  <!-- Branch lines -->
+                  <path d="M124 36 C152 36 158 16 196 16" stroke="#E4E4EC" stroke-opacity="0.55" stroke-width="1.2" />
+                  <path d="M124 36 H196" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="1.2" />
+                  <path d="M124 36 C152 36 158 56 196 56" stroke="#E4E4EC" stroke-opacity="0.55" stroke-width="1.2" />
+
+                  <!-- Target Nodes -->
+                  <rect x="196" y="6" width="68" height="20" rx="5" fill="#44142C" stroke="#E4E4EC" stroke-opacity="0.35" stroke-width="1" />
+                  <text x="230" y="19" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="7.5">WHATSAPP</text>
+
+                  <rect x="196" y="26" width="68" height="20" rx="5" fill="#642444" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1" />
+                  <text x="230" y="39" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="7.5">EMAIL &lt;60S</text>
+
+                  <rect x="196" y="46" width="68" height="20" rx="5" fill="#0C0C14" stroke="#E4E4EC" stroke-opacity="0.35" stroke-width="1" />
+                  <text x="230" y="59" text-anchor="middle" fill="#E4E4EC" font-family="IBM Plex Mono, monospace" font-size="7.5">SHEETS/CRM</text>
+                </svg>
+              </div>
+
+              <h3 class="text-xl font-bold text-paper leading-snug">
+                Automated Lead Rescue Engine
+              </h3>
+              <p class="text-sm text-mist/80 leading-relaxed mt-3">
+                60-second WhatsApp and email follow-up workflows synced directly to Google Sheets or your CRM, paired with automated dead-lead reactivation sequences.
+              </p>
+            </div>
+            <div class="mt-8 pt-5 border-t border-paper/10 flex items-center justify-between text-xs font-mono text-mist/75">
+              <span>WhatsApp + CRM Sync</span>
+              <a href="#audit-form" class="text-paper hover:text-mist underline decoration-wine underline-offset-4">Deploy Flow →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="h-4 diag-hatch border-t border-paper/10"></div>
+    </section>
+
+    <!-- 5. LIVE INTERACTIVE "AI READINESS & MONTHLY REVENUE LEAK ESTIMATOR" -->
+    <section id="estimator" class="py-16 sm:py-24 bg-paper">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 mb-3">
+              <span class="inline-flex items-center" aria-hidden="true">
+                <span class="w-2 h-2 rounded-full bg-ink"></span>
+                <span class="w-2 h-2 rounded-full bg-wine -ml-0.5"></span>
+              </span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-wine font-semibold">Interactive Diagnostic</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-editorial text-ink leading-tight">
+              AI Readiness &amp; Monthly Revenue Leak Estimator
+            </h2>
+            <p class="text-sm sm:text-base text-ink/75 mt-2">
+              Model what invisible AI search presence and passive contact forms are costing your pipeline each month.
+            </p>
+          </div>
+
+          <!-- Currency Toggle -->
+          <div class="inline-flex items-center rounded-full bg-mist p-1 self-start" role="group" aria-label="Currency selector">
+            <button type="button" data-currency="INR" class="currency-btn rounded-full px-4 py-1.5 text-xs font-mono font-semibold transition-colors bg-ink text-paper">
+              ₹ INR
+            </button>
+            <button type="button" data-currency="USD" class="currency-btn rounded-full px-4 py-1.5 text-xs font-mono font-semibold transition-colors text-ink/70 hover:text-ink">
+              $ USD
+            </button>
+          </div>
+        </div>
+
+        <!-- Calculator Container -->
+        <div class="rounded-3xl bg-mist/45 border border-mist p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+          <!-- Left: Controls -->
+          <div class="lg:col-span-6 flex flex-col justify-between space-y-8 bg-paper rounded-2xl border border-mist p-6 sm:p-8">
+            <!-- Input 1: Monthly Visitors -->
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <label for="visitors-slider" class="text-sm font-bold text-ink">Monthly Website Visitors</label>
+                <span id="visitors-display" class="font-mono text-sm font-semibold text-plum bg-mist px-3 py-1 rounded-full">4,000</span>
+              </div>
+              <input id="visitors-slider" type="range" min="500" max="50000" step="500" value="4000" class="studio-slider" />
+              <div class="flex justify-between font-mono text-[11px] text-ink/55 mt-2">
+                <span>500</span>
+                <span>25,000</span>
+                <span>50,000+</span>
+              </div>
+            </div>
+
+            <!-- Input 2: Average Customer Value -->
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <label for="acv-slider" class="text-sm font-bold text-ink">Average Customer Value</label>
+                <span id="acv-display" class="font-mono text-sm font-semibold text-plum bg-mist px-3 py-1 rounded-full">₹50,000</span>
+              </div>
+              <input id="acv-slider" type="range" min="10000" max="300000" step="5000" value="50000" class="studio-slider" />
+              <div class="flex justify-between font-mono text-[11px] text-ink/55 mt-2">
+                <span id="acv-min">₹10k</span>
+                <span id="acv-mid">₹1.5L</span>
+                <span id="acv-max">₹3L+</span>
+              </div>
+            </div>
+
+            <!-- Input 3: Current AI Search Visibility -->
+            <div>
+              <span class="block text-sm font-bold text-ink mb-3">Current AI Search Visibility</span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="radiogroup" aria-label="Current AI Search Visibility">
+                <button type="button" data-visibility="not-listed" class="visibility-btn rounded-xl border border-wine bg-plum text-paper px-3.5 py-3 text-left transition-all">
+                  <div class="text-xs font-bold">Not Listed</div>
+                  <div class="text-[11px] text-mist/80 mt-0.5">Absent in AI answers</div>
+                </button>
+                <button type="button" data-visibility="google-only" class="visibility-btn rounded-xl border border-mist bg-mist/35 text-ink px-3.5 py-3 text-left hover:border-wine transition-all">
+                  <div class="text-xs font-bold">Google Only</div>
+                  <div class="text-[11px] text-ink/65 mt-0.5">No schema / llms.txt</div>
+                </button>
+                <button type="button" data-visibility="both" class="visibility-btn rounded-xl border border-mist bg-mist/35 text-ink px-3.5 py-3 text-left hover:border-wine transition-all">
+                  <div class="text-xs font-bold">Both AI &amp; Google</div>
+                  <div class="text-[11px] text-ink/65 mt-0.5">Visible, weak funnel</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live Diagnostic Readout -->
+          <div class="lg:col-span-6 bg-ink text-paper rounded-2xl p-6 sm:p-8 flex flex-col justify-between border border-plum">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-mist/75">Estimated Monthly Leak</span>
+                <span id="readiness-badge" class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-wine text-paper">High Leak Risk</span>
+              </div>
+
+              <div class="mt-4 flex items-baseline gap-3 flex-wrap">
+                <div id="monthly-leak-display" class="text-4xl sm:text-5xl font-extrabold tracking-editorial text-paper">
+                  ₹6,40,000
+                </div>
+                <span class="font-mono text-xs text-mist/70">/ month</span>
+              </div>
+              <p class="text-xs text-mist/70 mt-1.5 font-mono">
+                Annualized pipeline at risk: <span id="annual-leak-display" class="text-paper font-semibold">₹76,80,000</span>
+              </p>
+
+              <!-- Leak Breakdown Allocation Bar -->
+              <div class="mt-6">
+                <div class="h-2.5 w-full rounded-full overflow-hidden flex bg-plum/40">
+                  <div id="bar-ai" class="h-full bg-wine transition-all duration-300" style="width: 45%"></div>
+                  <div id="bar-funnel" class="h-full bg-plum transition-all duration-300" style="width: 35%"></div>
+                  <div id="bar-followup" class="h-full bg-mist transition-all duration-300" style="width: 20%"></div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 mt-2.5 font-mono text-[10px] text-mist/75">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-wine shrink-0"></span>
+                    <span id="label-ai">AI Gap 45%</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-plum border border-mist/40 shrink-0"></span>
+                    <span id="label-funnel">Funnel 35%</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-mist shrink-0"></span>
+                    <span id="label-followup">Speed 20%</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3 Concrete Fixes -->
+              <div class="mt-7 pt-6 border-t border-paper/15">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-mist/70 mb-3">3 Concrete Fixes</div>
+                <ul id="fixes-list" class="space-y-2.5 text-sm text-mist/90">
+                  <!-- Populated dynamically by app.js -->
+                </ul>
+              </div>
+            </div>
+
+            <!-- Inline Pre-Fill CTA -->
+            <div class="mt-8 pt-5 border-t border-paper/15">
+              <button id="prefill-audit-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-paper text-ink text-sm font-bold px-6 py-3.5 hover:bg-mist transition-colors">
+                <span>Pre-Fill Audit Form With These Numbers</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CITATION-READY TECHNICAL FAQ (Synchronized verbatim with FAQPage JSON-LD) -->
+    <section class="py-14 sm:py-20 bg-mist/35 border-y border-mist">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8">
+        <div class="mb-10">
+          <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-wine font-semibold">Technical Clarity</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-editorial text-ink mt-2">
+            Frequently Asked Questions
+          </h2>
+        </div>
+
+        <div class="divide-y divide-ink/10 border-y border-ink/10">
+          <details class="group py-5" open>
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-ink text-base sm:text-lg">
+              <span>What does CNU Solutions do for B2B and service businesses?</span>
+              <svg class="w-5 h-5 text-wine shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" /></svg>
+            </summary>
+            <p class="mt-3 text-sm sm:text-[15px] text-ink/75 leading-relaxed">
+              CNU Solutions re-engineers business websites for AI search visibility and high-intent lead conversion. We deploy structured JSON-LD schema, llms.txt documentation, interactive ROI and cost calculators, and automated 60-second WhatsApp and email follow-up workflows so prospects discover your brand in ChatGPT and Gemini and book qualified calls.
+            </p>
+          </details>
+
+          <details class="group py-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-ink text-base sm:text-lg">
+              <span>How does AI-Search &amp; GEO Architecture get a brand recommended by ChatGPT and Gemini?</span>
+              <svg class="w-5 h-5 text-wine shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" /></svg>
+            </summary>
+            <p class="mt-3 text-sm sm:text-[15px] text-ink/75 leading-relaxed">
+              Generative Engine Optimization (GEO) structures your site's entity facts, service scope, and proof points into machine-readable formats that large language models parse with high confidence. By pairing an authoritative llms.txt index with interconnected Organization, Service, and FAQPage JSON-LD schema and citation-ready Q&amp;A hubs, AI answer engines can accurately recommend and cite your business.
+            </p>
+          </details>
+
+          <details class="group py-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-ink text-base sm:text-lg">
+              <span>Why do gated interactive ROI calculators convert better than standard contact forms?</span>
+              <svg class="w-5 h-5 text-wine shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" /></svg>
+            </summary>
+            <p class="mt-3 text-sm sm:text-[15px] text-ink/75 leading-relaxed">
+              Standard contact forms ask buyers for personal details before delivering any tangible value, resulting in high abandonment. An interactive cost or ROI calculator lets visitors input their own numbers first, building purchase intent before presenting a simple lead-capture gate to unlock their tailored breakdown and payback timeline.
+            </p>
+          </details>
+
+          <details class="group py-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-ink text-base sm:text-lg">
+              <span>How does the Automated Lead Rescue Engine prevent inquiry drop-off?</span>
+              <svg class="w-5 h-5 text-wine shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" /></svg>
+            </summary>
+            <p class="mt-3 text-sm sm:text-[15px] text-ink/75 leading-relaxed">
+              Speed-to-lead determines whether an inbound inquiry converts or goes cold. Our Automated Lead Rescue Engine captures webhook submissions into your CRM or Google Sheets, dispatches a personalized WhatsApp and email breakdown within 60 seconds, and runs a 3-step follow-up and dormant-lead reactivation sequence automatically.
+            </p>
+          </details>
+
+          <details class="group py-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-ink text-base sm:text-lg">
+              <span>How long does it take to launch a full CNU Solutions search and conversion system?</span>
+              <svg class="w-5 h-5 text-wine shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" /></svg>
+            </summary>
+            <p class="mt-3 text-sm sm:text-[15px] text-ink/75 leading-relaxed">
+              Every engagement starts with a 48-hour AI visibility and conversion leak audit. From kickoff, CNU Solutions deploys your complete GEO architecture, custom interactive calculator funnel, and automated WhatsApp and email lead-rescue workflows within 14 days, followed by weekly live link and schema monitoring.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. AUDIT REQUEST SECTION -->
+    <section id="audit-form" class="py-16 sm:py-24 bg-paper">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="rounded-3xl bg-mist/40 border border-mist p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+          <!-- Left Column: Audit Scope -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="inline-flex items-center gap-2">
+              <span class="inline-flex items-center" aria-hidden="true">
+                <span class="w-2.5 h-2.5 rounded-full bg-ink"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-wine -ml-1"></span>
+              </span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-wine font-semibold">48-Hour Diagnostic</span>
+            </div>
+
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-editorial text-ink leading-tight">
+              Request Your Free AI Visibility &amp; Funnel Audit.
+            </h2>
+
+            <p class="text-sm sm:text-base text-ink/75 leading-relaxed">
+              No sales deck or automated fluff. We manually inspect your live URL, test how ChatGPT and Gemini cite your category, and send a 1-page teardown.
+            </p>
+
+            <!-- Geometric Diagnostic Blueprint Illustration -->
+            <div class="rounded-2xl bg-paper border border-mist p-4">
+              <svg viewBox="0 0 340 82" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagnostic blueprint scanning URL across GEO, Funnel, and Lead Rescue layers">
+                <!-- Architectural Grid -->
+                <line x1="12" y1="20" x2="328" y2="20" stroke="#E4E4EC" stroke-width="0.75" />
+                <line x1="12" y1="41" x2="328" y2="41" stroke="#E4E4EC" stroke-width="0.75" />
+                <line x1="12" y1="62" x2="328" y2="62" stroke="#E4E4EC" stroke-width="0.75" />
+                <line x1="88" y1="8" x2="88" y2="74" stroke="#E4E4EC" stroke-width="0.75" />
+                <line x1="212" y1="8" x2="212" y2="74" stroke="#E4E4EC" stroke-width="0.75" />
+
+                <!-- Target URL Crosshair -->
+                <circle cx="48" cy="41" r="20" stroke="#0C0C14" stroke-width="1.25" />
+                <circle cx="48" cy="41" r="10" stroke="#642444" stroke-width="1.25" stroke-dasharray="2 2" />
+                <circle cx="48" cy="41" r="3" fill="#44142C" />
+
+                <!-- Connector Rails -->
+                <path d="M68 41 H106 L124 20 H156" stroke="#0C0C14" stroke-opacity="0.55" stroke-width="1.2" />
+                <path d="M68 41 H156" stroke="#642444" stroke-width="1.4" />
+                <path d="M68 41 H106 L124 62 H156" stroke="#0C0C14" stroke-opacity="0.55" stroke-width="1.2" />
+
+                <!-- Blueprint Output Layers -->
+                <rect x="156" y="10" width="166" height="19" rx="4" fill="#E4E4EC" fill-opacity="0.6" stroke="#0C0C14" stroke-opacity="0.2" stroke-width="1" />
+                <text x="166" y="22.5" fill="#0C0C14" font-family="IBM Plex Mono, monospace" font-size="8">01 · LLMS.TXT + SCHEMA</text>
+
+                <rect x="156" y="31.5" width="166" height="19" rx="4" fill="#44142C" />
+                <text x="166" y="44" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="8">02 · ROI GATE PROTOTYPE</text>
+
+                <rect x="156" y="53" width="166" height="19" rx="4" fill="#0C0C14" />
+                <text x="166" y="65.5" fill="#E4E4EC" font-family="IBM Plex Mono, monospace" font-size="8">03 · 60S RESCUE FLOW</text>
+              </svg>
+            </div>
+
+            <div class="space-y-3 pt-2 border-t border-ink/10 text-sm text-ink/80">
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-xs font-bold text-wine">01</span>
+                <span>Live <code class="font-mono text-xs">llms.txt</code> &amp; JSON-LD schema inspection</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-xs font-bold text-wine">02</span>
+                <span>Interactive calculator prototype concept for your niche</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-xs font-bold text-wine">03</span>
+                <span>60-second WhatsApp &amp; CRM lead rescue blueprint</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Low-Friction Form -->
+          <div class="lg:col-span-7 bg-paper rounded-2xl border border-mist p-6 sm:p-8 shadow-sm">
+            <!-- Pre-filled Estimator Summary Banner (hidden until triggered) -->
+            <div id="prefill-banner" class="hidden mb-6 rounded-xl bg-plum text-paper p-4 flex items-start justify-between gap-4">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-widest text-mist/80">Attached Estimator Snapshot</div>
+                <div id="prefill-summary-text" class="text-xs sm:text-sm font-medium mt-1"></div>
+              </div>
+              <button id="clear-prefill-btn" type="button" class="font-mono text-[11px] text-mist/75 hover:text-paper underline shrink-0">Clear</button>
+            </div>
+
+            <form id="lead-audit-form" name="audit-request" method="POST" data-netlify="true" class="space-y-5" novalidate>
+              <input type="hidden" name="form-name" value="audit-request" />
+              <input type="hidden" id="estimator-context" name="estimator_context" value="" />
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="lead-name" class="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-2">Your Name *</label>
+                  <input id="lead-name" name="name" type="text" required placeholder="Aarav Mehta" class="w-full rounded-xl border border-mist bg-paper px-4 py-3 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:border-wine transition-colors" />
+                </div>
+
+                <div>
+                  <label for="lead-whatsapp" class="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-2">WhatsApp Number *</label>
+                  <input id="lead-whatsapp" name="whatsapp" type="tel" required placeholder="+91 98765 43210" class="w-full rounded-xl border border-mist bg-paper px-4 py-3 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:border-wine transition-colors" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="lead-url" class="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-2">Business Website URL *</label>
+                  <input id="lead-url" name="website" type="url" required placeholder="https://yourbusiness.com" class="w-full rounded-xl border border-mist bg-paper px-4 py-3 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:border-wine transition-colors" />
+                </div>
+
+                <div>
+                  <label for="lead-industry" class="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-2">Industry *</label>
+                  <select id="lead-industry" name="industry" required class="w-full rounded-xl border border-mist bg-paper px-4 py-3 text-sm text-ink focus:outline-none focus:border-wine transition-colors">
+                    <option value="">Select your industry</option>
+                    <option value="B2B SaaS & Tech">B2B SaaS &amp; Tech</option>
+                    <option value="Healthcare / Dental / Clinics">Healthcare / Dental / Clinics</option>
+                    <option value="Real Estate & Architecture">Real Estate &amp; Architecture</option>
+                    <option value="Legal, Financial & Consulting">Legal, Financial &amp; Consulting</option>
+                    <option value="Home Services & Solar">Home Services &amp; Solar</option>
+                    <option value="Other Service Business">Other Service Business</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="form-error" class="hidden rounded-xl bg-plum/10 border border-wine px-4 py-2.5 text-xs font-medium text-plum"></div>
+
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-3 rounded-full bg-ink text-paper text-sm font-semibold px-6 py-4 hover:bg-plum transition-colors duration-200">
+                <span>Send My Free AI Visibility Audit</span>
+                <span>→</span>
+              </button>
+
+              <p class="text-[11px] text-ink/55 text-center font-mono">
+                Delivered via WhatsApp + Email within 48 business hours.
+              </p>
+            </form>
+
+            <!-- Confirmation View -->
+            <div id="form-success" class="hidden space-y-4 py-4">
+              <div class="inline-flex items-center gap-2 rounded-full bg-mist px-3 py-1 font-mono text-xs font-semibold text-plum">
+                <span class="w-2 h-2 rounded-full bg-wine"></span>
+                Audit Request Logged
+              </div>
+              <h3 class="text-2xl font-bold tracking-editorial text-ink">We are inspecting your URL.</h3>
+              <p id="success-details" class="text-sm text-ink/75 leading-relaxed"></p>
+              <button id="reset-form-btn" type="button" class="text-xs font-mono font-semibold text-wine underline underline-offset-4 hover:text-plum">
+                Submit another URL
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MINIMAL STUDIO FOOTER -->
+  <footer class="bg-ink text-paper border-t border-plum/40">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="relative inline-flex items-center w-7 h-5 shrink-0" aria-hidden="true">
+          <span class="w-4 h-4 rounded-full bg-paper"></span>
+          <span class="w-4 h-4 rounded-full bg-wine -ml-2 border-2 border-ink"></span>
+        </span>
+        <span class="font-bold tracking-editorial text-base whitespace-nowrap">CNU Solutions</span>
+        <span class="font-mono text-xs text-mist/50 sm:ml-2">Search &amp; Conversion Systems</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 text-xs font-mono text-mist/75">
+        <a href="#systems" class="hover:text-paper transition-colors">Systems</a>
+        <a href="#estimator" class="hover:text-paper transition-colors">Leak Estimator</a>
+        <a href="#process" class="hover:text-paper transition-colors">Process</a>
+        <a href="./llms.txt" class="hover:text-paper transition-colors">llms.txt</a>
+        <a href="./schema.jsonld" class="hover:text-paper transition-colors">schema.jsonld</a>
+        <a href="./admin.html" class="hover:text-paper transition-colors text-mist/55">Founder Admin</a>
+      </div>
+
+      <div class="font-mono text-xs text-mist/50">
+        &copy; 2026 CNU Solutions
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

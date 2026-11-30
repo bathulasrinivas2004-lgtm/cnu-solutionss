@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CNU Solutions — Founder Command Center</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0C0C14',
+            plum: '#44142C',
+            wine: '#642444',
+            mist: '#E4E4EC',
+            paper: '#FFFFFF',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          letterSpacing: {
+            editorial: '-0.03em',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0C0C14;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .diag-hatch {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(228, 228, 236, 0.08) 0px,
+        rgba(228, 228, 236, 0.08) 1px,
+        transparent 1px,
+        transparent 9px
+      );
+    }
+  </style>
+</head>
+<body class="selection:bg-wine selection:text-paper min-h-screen flex flex-col">
+
+  <!-- ACCESS GATE (Default PIN: 2026) -->
+  <div id="pin-gate" class="fixed inset-0 z-50 bg-ink text-paper flex items-center justify-center p-5 diag-hatch">
+    <div class="w-full max-w-md rounded-3xl bg-paper text-ink border border-mist p-7 sm:p-9 shadow-2xl">
+      <div class="flex items-center justify-between mb-6">
+        <div class="inline-flex items-center gap-2.5">
+          <span class="relative inline-flex items-center w-7 h-5 shrink-0" aria-hidden="true">
+            <span class="w-4 h-4 rounded-full bg-ink"></span>
+            <span class="w-4 h-4 rounded-full bg-wine -ml-2 border-2 border-paper"></span>
+          </span>
+          <span class="font-bold tracking-editorial text-base text-ink">CNU Solutions</span>
+        </div>
+        <span class="font-mono text-[10px] uppercase tracking-widest bg-mist text-plum px-2.5 py-1 rounded-full font-semibold">Internal</span>
+      </div>
+
+      <h1 class="text-2xl font-extrabold tracking-editorial text-ink">Founder Command Center</h1>
+      <p class="text-sm text-ink/70 mt-1.5 leading-relaxed">
+        Enter your workspace PIN to review audit leads, active client demos, and pipeline metrics.
+      </p>
+
+      <form id="pin-form" class="mt-6 space-y-4">
+        <div>
+          <label for="pin-input" class="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-2">Access PIN</label>
+          <input id="pin-input" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" class="w-full rounded-xl border border-mist bg-paper px-4 py-3 text-base font-mono tracking-[0.35em] text-ink focus:outline-none focus:border-wine transition-colors" />
+        </div>
+
+        <div id="pin-error" class="hidden rounded-xl bg-plum/10 border border-wine px-3.5 py-2 text-xs font-medium text-plum">
+          Incorrect PIN. Default workspace PIN is 2026.
+        </div>
+
+        <button type="submit" class="w-full rounded-full bg-ink text-paper text-sm font-semibold px-6 py-3.5 hover:bg-plum transition-colors">
+          Unlock Command Center →
+        </button>
+      </form>
+
+      <div class="mt-6 pt-4 border-t border-mist flex items-start justify-between gap-3">
+        <p class="font-mono text-[10px] text-ink/55 leading-relaxed">
+          Client-side PIN gate for local &amp; demo workflows. Back sensitive production data with Netlify Identity or Supabase Auth later.
+        </p>
+        <a href="./index.html" class="font-mono text-[11px] text-wine underline underline-offset-4 shrink-0">Public Site</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD SHELL -->
+  <div id="dashboard-shell" class="hidden flex-1 flex flex-col">
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-mist">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="./index.html" class="inline-flex items-center gap-2 shrink-0" aria-label="Back to CNU Solutions Public Site">
+            <span class="relative inline-flex items-center w-7 h-5 shrink-0" aria-hidden="true">
+              <span class="w-4 h-4 rounded-full bg-ink"></span>
+              <span class="w-4 h-4 rounded-full bg-wine -ml-2 border-2 border-paper"></span>
+            </span>
+            <span class="font-bold tracking-editorial text-base sm:text-lg text-ink whitespace-nowrap">CNU Solutions</span>
+          </a>
+          <span class="hidden sm:inline-block h-4 w-px bg-mist"></span>
+          <span class="hidden sm:inline-block font-mono text-xs uppercase tracking-widest text-wine font-semibold whitespace-nowrap">Founder Command Center</span>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <a href="./index.html" class="hidden md:inline-flex items-center rounded-full border border-mist px-4 py-2 text-xs font-semibold text-ink hover:border-wine transition-colors whitespace-nowrap">
+            Public Site ↗
+          </a>
+
+          <button id="lock-btn" type="button" class="inline-flex items-center rounded-full bg-ink text-paper px-4 py-2 text-xs font-semibold hover:bg-plum transition-colors whitespace-nowrap">
+            Lock Console
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-mist/25 py-8 sm:py-12">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-10">
+
+        <!-- Security Notice + Title + Currency Toggle -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-wine font-semibold">Agency Operations</div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-editorial text-ink mt-1">Pipeline, Leads &amp; Watchdog Tracker</h1>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <div class="inline-flex items-center rounded-full bg-mist p-1 self-start sm:self-auto shrink-0" role="group" aria-label="Pipeline Currency">
+              <button type="button" data-admin-currency="INR" class="admin-currency-btn rounded-full px-3.5 py-1.5 text-xs font-mono font-semibold bg-ink text-paper transition-colors">₹ INR</button>
+              <button type="button" data-admin-currency="USD" class="admin-currency-btn rounded-full px-3.5 py-1.5 text-xs font-mono font-semibold text-ink/70 hover:text-ink transition-colors">$ USD</button>
+            </div>
+            <p class="font-mono text-[11px] text-ink/60 max-w-md">
+              Data syncs via <code class="bg-mist px-1.5 py-0.5 rounded text-plum">cnu_agency_leads</code> in localStorage. Pair with Netlify Identity or Supabase before storing sensitive client records online.
+            </p>
+          </div>
+        </div>
+
+        <!-- 1. KPI SUMMARY STRIP -->
+        <section aria-label="Key Performance Indicators" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div class="rounded-2xl bg-paper border border-mist p-6">
+            <div class="font-mono text-[11px] uppercase tracking-widest text-ink/60">Total Audit Leads</div>
+            <div id="kpi-total-leads" class="text-3xl font-extrabold tracking-editorial text-ink mt-2">0</div>
+            <div id="kpi-new-leads" class="font-mono text-xs text-wine mt-1.5">0 awaiting review</div>
+          </div>
+
+          <div class="rounded-2xl bg-paper border border-mist p-6">
+            <div class="font-mono text-[11px] uppercase tracking-widest text-ink/60">Active Client Demos</div>
+            <div id="kpi-active-demos" class="text-3xl font-extrabold tracking-editorial text-ink mt-2">0</div>
+            <div id="kpi-demos-ready" class="font-mono text-xs text-ink/65 mt-1.5">0 fully deployed</div>
+          </div>
+
+          <div class="rounded-2xl bg-plum text-paper border border-plum p-6">
+            <div class="font-mono text-[11px] uppercase tracking-widest text-mist/75">Pipeline Value</div>
+            <div id="kpi-pipeline-value" class="text-3xl font-extrabold tracking-editorial text-paper mt-2">₹0</div>
+            <div class="font-mono text-xs text-mist/75 mt-1.5">Active open opportunities</div>
+          </div>
+
+          <div class="rounded-2xl bg-ink text-paper border border-ink p-6">
+            <div class="font-mono text-[11px] uppercase tracking-widest text-mist/75">Active Retainers</div>
+            <div id="kpi-retainers" class="text-3xl font-extrabold tracking-editorial text-paper mt-2">0</div>
+            <div id="kpi-retainer-mrr" class="font-mono text-xs text-mist/75 mt-1.5">Closed won systems</div>
+          </div>
+        </section>
+
+        <!-- 2. INCOMING AUDIT LEADS TABLE -->
+        <section class="rounded-3xl bg-paper border border-mist p-5 sm:p-8 space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-extrabold tracking-editorial text-ink">Incoming Audit Leads</h2>
+              <p class="text-xs sm:text-sm text-ink/65 mt-1">Captures live form entries from <code class="font-mono text-xs">index.html</code> alongside manual prospects.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="open-add-lead-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-ink text-paper text-xs font-semibold px-4 py-2.5 hover:bg-plum transition-colors">
+                <span>+ Add Manual Lead</span>
+              </button>
+              <button id="export-csv-btn" type="button" class="inline-flex items-center rounded-full border border-mist bg-paper text-ink text-xs font-semibold px-4 py-2.5 hover:border-wine transition-colors">
+                Export CSV
+              </button>
+              <button id="open-sync-json-btn" type="button" class="inline-flex items-center rounded-full border border-mist bg-paper text-ink text-xs font-semibold px-4 py-2.5 hover:border-wine transition-colors">
+                Import / Sync JSON
+              </button>
+              <button id="clear-samples-btn" type="button" class="inline-flex items-center rounded-full border border-wine/40 bg-mist/40 text-plum text-xs font-semibold px-4 py-2.5 hover:bg-mist transition-colors">
+                Clear Sample Data
+              </button>
+            </div>
+          </div>
+
+          <!-- Status Filter Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-mist">
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter leads by status">
+              <button type="button" data-status-filter="All" class="status-filter-btn rounded-full px-3.5 py-1.5 text-xs font-mono font-semibold bg-ink text-paper">All</button>
+              <button type="button" data-status-filter="New Audit" class="status-filter-btn rounded-full px-3.5 py-1.5 text-xs font-mono font-semibold bg-mist/60 text-ink/80 hover:bg-mist">New Audit</button>
+              <button type="button" data-status-filter="Demo Sent" class="status-filter-btn rounded-full px-3.5 py-1.5 text-xs font-mono font-semibold bg-mist/60 text-ink/80 hover:bg-mist">Demo Sent</button>
+              <button type="button" data-status-filter="Call Booked" class="status-filter-btn rounded-full px-3.5 py-1.5 text-xs font-mono font-semibold bg-mist/60 text-ink/80 hover:bg-mist">Call Booked</button>
+              <button type="button" data-status-filter="Closed Won" class="status-filter-btn rounded-full px-3.5 py-1.5 text-xs font-mono font-semibold bg-mist/60 text-ink/80 hover:bg-mist">Closed Won</button>
+            </div>
+
+            <div class="w-full sm:w-64">
+              <input id="lead-search-input" type="search" placeholder="Search name, URL, or industry..." class="w-full rounded-full border border-mist bg-paper px-4 py-1.5 text-xs text-ink placeholder:text-ink/45 focus:outline-none focus:border-wine" />
+            </div>
+          </div>
+
+          <!-- Responsive Table -->
+          <div class="overflow-x-auto -mx-5 sm:mx-0">
+            <table class="w-full min-w-[920px] text-left border-collapse">
+              <thead>
+                <tr class="border-b border-mist font-mono text-[11px] uppercase tracking-wider text-ink/60">
+                  <th class="py-3 px-4">Date</th>
+                  <th class="py-3 px-4">Client Name</th>
+                  <th class="py-3 px-4">Website URL</th>
+                  <th class="py-3 px-4">Industry</th>
+                  <th class="py-3 px-4">WhatsApp</th>
+                  <th class="py-3 px-4">Estimator Leak Note</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-2 text-right">Del</th>
+                </tr>
+              </thead>
+              <tbody id="leads-table-body" class="divide-y divide-mist text-sm">
+                <!-- Populated dynamically by admin.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <div id="leads-empty-state" class="hidden py-10 text-center border border-dashed border-mist rounded-2xl">
+            <p class="text-sm font-semibold text-ink">No audit leads match this filter.</p>
+            <p class="text-xs text-ink/60 mt-1">Submit a test entry on <a href="./index.html#audit-form" class="text-wine underline">index.html</a> or add a manual lead above.</p>
+          </div>
+        </section>
+
+        <!-- 3. CLIENT DEMOS, WATCHDOG TRACKER & COLD OUTREACH TEMPLATES -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left 7 cols: Client Demos & Watchdog Tracker -->
+          <div class="lg:col-span-7 rounded-3xl bg-paper border border-mist p-5 sm:p-7 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-xl font-extrabold tracking-editorial text-ink">Client Demos &amp; Watchdog Tracker</h2>
+                <p class="text-xs text-ink/65 mt-1">Track deployments in <code class="font-mono">client-demos/</code> across GEO, Schema &amp; Funnel readiness.</p>
+              </div>
+              <button id="toggle-add-demo-btn" type="button" class="rounded-full border border-ink px-4 py-2 text-xs font-semibold text-ink hover:bg-ink hover:text-paper transition-colors self-start">
+                + Log Demo
+              </button>
+            </div>
+
+            <!-- Inline Add Demo Form (hidden by default) -->
+            <form id="add-demo-form" class="hidden rounded-2xl bg-mist/40 border border-mist p-4 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="demo-slug-input" type="text" required placeholder="client-demos/acme-dental" class="rounded-xl border border-mist bg-paper px-3 py-2 text-xs font-mono text-ink focus:outline-none focus:border-wine" />
+                <input id="demo-url-input" type="url" required placeholder="https://acme-demo.netlify.app" class="rounded-xl border border-mist bg-paper px-3 py-2 text-xs text-ink focus:outline-none focus:border-wine" />
+              </div>
+              <div class="flex items-center justify-end gap-2">
+                <button id="cancel-demo-btn" type="button" class="text-xs font-mono text-ink/65 px-3 py-1.5">Cancel</button>
+                <button type="submit" class="rounded-full bg-plum text-paper text-xs font-semibold px-4 py-1.5 hover:bg-wine transition-colors">Save Demo</button>
+              </div>
+            </form>
+
+            <div id="demos-list" class="space-y-3">
+              <!-- Populated by admin.js -->
+            </div>
+          </div>
+
+          <!-- Right 5 cols: Cold Outreach Templates -->
+          <div class="lg:col-span-5 rounded-3xl bg-ink text-paper border border-plum p-5 sm:p-7 space-y-5">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-mist/70">1-Click Outreach</span>
+              <h2 class="text-xl font-extrabold tracking-editorial text-paper mt-1">Cold Outreach Templates</h2>
+              <p class="text-xs text-mist/75 mt-1">Copy ready-to-send WhatsApp or email hooks linked to your audit &amp; demo workflow.</p>
+            </div>
+
+            <div id="templates-list" class="space-y-4">
+              <!-- Populated by admin.js -->
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: ADD MANUAL LEAD -->
+  <div id="add-lead-modal" class="hidden fixed inset-0 z-50 bg-ink/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-paper border border-mist p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-mist">
+        <h3 class="text-lg font-extrabold tracking-editorial text-ink">Add Manual Audit Lead</h3>
+        <button id="close-add-lead-modal" type="button" class="text-xs font-mono text-ink/60 hover:text-ink">Close ✕</button>
+      </div>
+
+      <form id="manual-lead-form" class="mt-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="m-name" class="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-1.5">Client Name *</label>
+            <input id="m-name" type="text" required placeholder="Rohan Kulkarni" class="w-full rounded-xl border border-mist px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-wine" />
+          </div>
+          <div>
+            <label for="m-whatsapp" class="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-1.5">WhatsApp *</label>
+            <input id="m-whatsapp" type="tel" required placeholder="+91 98201 55443" class="w-full rounded-xl border border-mist px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-wine" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="m-website" class="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-1.5">Website URL *</label>
+            <input id="m-website" type="text" required placeholder="https://vertexdental.in" class="w-full rounded-xl border border-mist px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-wine" />
+          </div>
+          <div>
+            <label for="m-industry" class="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-1.5">Industry *</label>
+            <input id="m-industry" type="text" required placeholder="Healthcare / Dental" class="w-full rounded-xl border border-mist px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-wine" />
+          </div>
+        </div>
+
+        <div>
+          <label for="m-note" class="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-1.5">Estimator / Leak Note</label>
+          <input id="m-note" type="text" placeholder="8,000 visitors · No llms.txt · Est. Leak ₹4.2L/mo" class="w-full rounded-xl border border-mist px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-wine" />
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button id="cancel-add-lead" type="button" class="rounded-full border border-mist px-4 py-2 text-xs font-semibold text-ink/75">Cancel</button>
+          <button type="submit" class="rounded-full bg-ink text-paper px-5 py-2.5 text-xs font-semibold hover:bg-plum transition-colors">Save Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: IMPORT / SYNC JSON -->
+  <div id="sync-json-modal" class="hidden fixed inset-0 z-50 bg-ink/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-xl rounded-3xl bg-paper border border-mist p-6 sm:p-8 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-mist">
+        <h3 class="text-lg font-extrabold tracking-editorial text-ink">Import / Sync Leads JSON</h3>
+        <button id="close-sync-modal" type="button" class="text-xs font-mono text-ink/60 hover:text-ink">Close ✕</button>
+      </div>
+
+      <p class="text-xs text-ink/70 leading-relaxed">
+        Download a JSON backup of your current leads or paste a valid JSON array below to merge/restore into <code class="font-mono">cnu_agency_leads</code>.
+      </p>
+
+      <textarea id="sync-json-textarea" rows="7" class="w-full rounded-xl border border-mist bg-mist/25 p-3 font-mono text-xs text-ink focus:outline-none focus:border-wine"></textarea>
+
+      <div id="sync-json-msg" class="hidden text-xs font-mono text-plum"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button id="download-json-btn" type="button" class="rounded-full border border-mist px-4 py-2 text-xs font-semibold text-ink hover:border-wine">
+          Download JSON Backup
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="merge-json-btn" type="button" class="rounded-full bg-plum text-paper px-4 py-2 text-xs font-semibold hover:bg-wine">
+            Merge Leads
+          </button>
+          <button id="replace-json-btn" type="button" class="rounded-full bg-ink text-paper px-4 py-2 text-xs font-semibold hover:bg-plum">
+            Replace All
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./admin.js"></script>
+</body>
+</html>

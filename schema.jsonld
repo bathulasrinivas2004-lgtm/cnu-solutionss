@@ -1,0 +1,104 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://cnusolutions.com/#organization",
+      "name": "CNU Solutions",
+      "url": "https://cnusolutions.com/",
+      "description": "Search and conversion architecture consultancy re-engineering business websites for AI search visibility (ChatGPT, Gemini, Perplexity) and high-intent lead conversion.",
+      "knowsAbout": [
+        "Generative Engine Optimization",
+        "llms.txt",
+        "JSON-LD Schema Architecture",
+        "Interactive ROI Calculators",
+        "Automated Lead Follow-Up Systems"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "url": "https://cnusolutions.com/#audit-form",
+        "availableLanguage": ["English"]
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://cnusolutions.com/#service-geo",
+      "name": "AI-Search & GEO Architecture",
+      "serviceType": "Generative Engine Optimization",
+      "description": "Structured JSON-LD schema (Organization, Service, FAQPage), llms.txt deployment, and citation-ready Q&A hubs engineered so AI answer engines recommend your brand.",
+      "provider": {
+        "@id": "https://cnusolutions.com/#organization"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://cnusolutions.com/#service-calculators",
+      "name": "Interactive Cost & ROI Calculators",
+      "serviceType": "Conversion Funnel Engineering",
+      "description": "Custom niche ROI and cost estimators with a gated lead-capture step before revealing itemized calculations, turning passive visitors into qualified calls.",
+      "provider": {
+        "@id": "https://cnusolutions.com/#organization"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://cnusolutions.com/#service-lead-rescue",
+      "name": "Automated Lead Rescue Engine",
+      "serviceType": "Lead Automation & CRM Integration",
+      "description": "60-second WhatsApp and email instant follow-up sequences, Google Sheets and CRM webhook routing, and dormant-lead reactivation workflows.",
+      "provider": {
+        "@id": "https://cnusolutions.com/#organization"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://cnusolutions.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does CNU Solutions do for B2B and service businesses?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CNU Solutions re-engineers business websites for AI search visibility and high-intent lead conversion. We deploy structured JSON-LD schema, llms.txt documentation, interactive ROI and cost calculators, and automated 60-second WhatsApp and email follow-up workflows so prospects discover your brand in ChatGPT and Gemini and book qualified calls."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does AI-Search & GEO Architecture get a brand recommended by ChatGPT and Gemini?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Generative Engine Optimization (GEO) structures your site's entity facts, service scope, and proof points into machine-readable formats that large language models parse with high confidence. By pairing an authoritative llms.txt index with interconnected Organization, Service, and FAQPage JSON-LD schema and citation-ready Q&A hubs, AI answer engines can accurately recommend and cite your business."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do gated interactive ROI calculators convert better than standard contact forms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standard contact forms ask buyers for personal details before delivering any tangible value, resulting in high abandonment. An interactive cost or ROI calculator lets visitors input their own numbers first, building purchase intent before presenting a simple lead-capture gate to unlock their tailored breakdown and payback timeline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the Automated Lead Rescue Engine prevent inquiry drop-off?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Speed-to-lead determines whether an inbound inquiry converts or goes cold. Our Automated Lead Rescue Engine captures webhook submissions into your CRM or Google Sheets, dispatches a personalized WhatsApp and email breakdown within 60 seconds, and runs a 3-step follow-up and dormant-lead reactivation sequence automatically."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take to launch a full CNU Solutions search and conversion system?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every engagement starts with a 48-hour AI visibility and conversion leak audit. From kickoff, CNU Solutions deploys your complete GEO architecture, custom interactive calculator funnel, and automated WhatsApp and email lead-rescue workflows within 14 days, followed by weekly live link and schema monitoring."
+          }
+        }
+      ]
+    }
+  ]
+}
